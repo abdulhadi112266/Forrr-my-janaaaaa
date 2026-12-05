@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#170b18">
+<title>For Jana ♡</title>
+<style>
+:root{--pink:#ff8fc5;--deep:#170b18;--cream:#fff7fb;--rose:#f7b6d5;--ink:#49253d}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--deep);color:var(--cream);font-family:Georgia,'Times New Roman',serif}
+body{overflow-x:hidden}
+button{font:inherit}
+#intro{position:fixed;inset:0;z-index:50;background:#030204;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;overflow:hidden;transition:background 2.4s ease}
+#intro.unlocked{background:radial-gradient(ellipse at 50% 65%,#8b315f 0%,#42172f 42%,#170b18 100%)}
+.intro-inner{width:min(100%,420px);position:relative;z-index:2}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#f8bad8}
+h1,h2,p{margin-top:0}
+.intro-title{font-size:clamp(30px,9vw,45px);line-height:1.16;margin:18px 0;color:#fff7fb}
+.intro-copy{font-size:17px;line-height:1.65;color:#f4dce9}
+.primary,.next,.yes{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(135deg,#ffb4d8,#e76ca9);color:#3c1730;font-weight:bold;box-shadow:0 8px 30px #ff8fc566;cursor:pointer}
+.primary{margin-top:22px;font:600 14px Arial,sans-serif;letter-spacing:.4px}
+#introContinue{display:none;margin:24px auto 0}
+.hearts{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.heart{position:absolute;bottom:-50px;color:#ffb6dc;text-shadow:0 0 12px #ff8fc5,0 0 28px #ff5eaa;animation:floatUp linear infinite;opacity:.8}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+#app{min-height:100svh;display:none;position:relative;overflow:hidden;background:radial-gradient(circle at 20% 10%,#66314f 0,#32172c 42%,#160b19 100%)}
+#app:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 80% 70%,#f38abb18,transparent 40%);z-index:0}
+.topbar{position:sticky;top:0;z-index:8;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#1a0b19aa;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff16;font:12px Arial,sans-serif;color:#f8cde1}
+#musicPill{display:none;border:1px solid #ffc2df66;background:#4a1e3b;color:#ffe8f3;border-radius:30px;padding:8px 11px;font-size:11px}
+#musicPlayer{display:none;width:190px;height:107px;border:1px solid #ffc2df55;border-radius:12px;overflow:hidden;position:fixed;right:10px;bottom:12px;z-index:20;background:#120912;box-shadow:0 8px 30px #0008}
+#musicPlayer iframe{width:100%;height:100%;border:0}
+.slide{display:none;position:relative;z-index:1;min-height:calc(100svh - 46px);padding:34px 19px 90px;max-width:520px;margin:auto;text-align:center;animation:fade .65s ease}
+.slide.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.kicker{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#f5a9cd;margin-bottom:15px}
+.slide h2{font-size:clamp(29px,8vw,39px);line-height:1.15;color:#fff1f8;margin:0 0 18px}
+.slide p{font-size:17px;line-height:1.72;color:#f7dce9;margin:0 auto 16px;max-width:440px}
+.quote{font-size:21px!important;line-height:1.48!important;color:#fff!important;font-style:italic;padding:18px 13px;margin:12px auto!important;max-width:430px;position:relative}
+.quote:before,.quote:after{color:#ff9dca;font-size:34px;line-height:0;vertical-align:-9px}
+.quote:before{content:"“";margin-right:5px}.quote:after{content:"”";margin-left:5px}
+.after{font-size:15px!important;color:#f3c7dc!important}
+.next{margin-top:18px;min-width:145px;font:600 13px Arial,sans-serif}
+.small-note{font:11px Arial,sans-serif;color:#e9aeca;margin-top:13px}
+.gallery-wrap{width:100%;margin:8px auto 0;display:flex;flex-direction:column;gap:23px}
+.rope{height:2px;background:linear-gradient(90deg,transparent,#e7b5cc,#fff0f7,#e7b5cc,transparent);position:relative;margin:5px 0 0}
+.rope:before,.rope:after{content:"";position:absolute;top:-5px;width:10px;height:10px;border:1px solid #f6c5dd;border-radius:50%;background:#4c2440}
+.polaroid-row{display:flex;gap:13px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.polaroid{width:calc(50% - 8px);max-width:190px;padding:7px 7px 0;background:#fffdfd;color:#4a3140;border-radius:3px;box-shadow:0 9px 25px #0007;cursor:pointer;transform:rotate(-2deg);transition:transform .25s}
+.polaroid:nth-child(even){transform:rotate(2.5deg);margin-top:18px}
+.polaroid img{display:block;width:100%;height:165px;object-fit:cover;background:#eadde5}
+.caption{min-height:62px;padding:9px 5px 10px;font-size:12px;line-height:1.35;color:#54364a}
+.placeholder{height:165px;background:linear-gradient(145deg,#f8dce9,#f4edf2);display:flex;align-items:center;justify-content:center;color:#a66b8b;font:12px Arial,sans-serif;text-align:center;padding:10px}
+#lightbox{display:none;position:fixed;inset:0;background:#09050beF;z-index:40;align-items:center;justify-content:center;padding:20px}
+#lightbox.open{display:flex}
+#lightboxCard{width:min(92vw,430px);background:#fff;padding:10px 10px 0;box-shadow:0 0 50px #ff9ccc66;transform:rotate(-1deg)}
+#lightboxCard img{width:100%;max-height:65svh;object-fit:contain;background:#f6eef2;display:block}
+#lightboxCaption{color:#56334a;text-align:center;padding:15px 8px 17px;font-size:15px;line-height:1.45}
+#closeLightbox{position:absolute;top:22px;right:22px;background:#fff;color:#4b2440;border:0;border-radius:50%;width:38px;height:38px;font-size:22px}
+.proposal{font-size:clamp(31px,9vw,43px)!important}
+.choice-area{height:120px;width:100%;max-width:330px;position:relative;margin-top:18px}
+.yes,.no{position:absolute;top:20px;min-width:105px}
+.yes{left:18px}
+.no{right:18px;background:#fff0f6;color:#703b5a;border:1px solid #f5b5d2;border-radius:999px;padding:13px 22px;box-shadow:0 5px 20px #0003;transition:left .13s,top .13s}
+.celebrate{font-size:clamp(32px,10vw,47px)!important;color:#fff!important}
+.cat{font-size:75px;filter:drop-shadow(0 0 15px #ffacd2);margin:10px}
+.footer-hearts{font-size:22px;letter-spacing:8px;color:#ffadd1;margin-top:16px}
+@media(min-width:600px){.slide{padding-top:48px}.polaroid img,.placeholder{height:185px}}
+@media(max-width:360px){.polaroid img,.placeholder{height:135px}.caption{font-size:11px}.slide p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="intro">
+  <div class="hearts" id="introHearts"></div>
+  <div class="intro-inner">
+    <div class="eyebrow">a little something for you</div>
+    <h1 class="intro-title">Hey Jana ♡</h1>
+    <p class="intro-copy">Before you start, press this button to bring colours…<br>like you brought colours into my life.</p>
+    <button class="primary" id="colourButton">BRING THE COLOURS ✨</button>
+    <button class="primary" id="introContinue">Continue ♡</button>
+  </div>
+</div>
+
+<div id="app">
+  <div class="topbar"><span>made with a whole lot of love ♡</span><span id="progress">01 / 09</span><button id="musicPill">♫ Music</button></div>
+
+  <section class="slide active" data-slide="1">
+    <div class="kicker">a tiny confession</div>
+    <h2>Jana, you make ordinary things feel magical.</h2>
+    <p>I wanted to make you a little place that feels as warm and lovely as the happiness you bring into my days.</p>
+    <div class="quote">Some people don't even realise they're someone's favourite part of the day.</div>
+    <p class="after">You are that person for me. And I hope this little website reminds you of that every time you open it.</p>
+    <button class="next" data-next>Continue ♡</button>
+  </section>
+
+  <section class="slide" data-slide="2">
+    <div class="kicker">the girl behind my favourite smiles</div>
+    <h2>A gallery of my favourite human</h2>
+    <p>Tap any picture. I have a little something to say about each one.</p>
+    <div class="gallery-wrap">
+      <div class="rope"></div>
+      <div class="polaroid-row">
+        <div class="polaroid" data-caption="POV: I opened my gallery for one second and got distracted by you again. 😭💕"><img src="assets/jana-funny-01.jpg" alt="Jana being playfully silly"><div class="caption">POV: I opened my gallery for one second and got distracted by you again. 😭💕</div></div>
+        <div class="polaroid" data-caption="This picture has two main characters: you, and my inability to stop smiling at you. 😂"><img src="assets/jana-funny-02.jpg" alt="Jana's funny picture"><div class="caption">This picture has two main characters: you, and my inability to stop smiling at you. 😂</div></div>
+        <div class="polaroid" data-caption="Ma’am, please explain how you manage to be this cute without even trying. I need answers. 😭"><img src="assets/jana-funny-03.jpg" alt="Jana's playful selfie"><div class="caption">Ma’am, please explain how you manage to be this cute without even trying. I need answers. 😭</div></div>
+        <div class="polaroid" data-caption="I wish I could keep this exact little moment in my pocket for whenever I miss you."><div class="placeholder">Add her smiling photo<br>04 · jana-smile-04.jpg</div><div class="caption">A smile I wish I could keep close.</div></div>
+        <div class="polaroid" data-caption="You don't have to try to be beautiful. You just are, in the most effortless way."><div class="placeholder">Add her smiling photo<br>05 · jana-smile-05.jpg</div><div class="caption">Effortlessly, unmistakably you.</div></div>
+        <div class="polaroid" data-caption="If happiness had a photograph, I think it would look a little like this."><div class="placeholder">Add her smiling photo<br>06 · jana-smile-06.jpg</div><div class="caption">A little picture of my happiness.</div></div>
+        <div class="polaroid" data-caption="I hope you know that your smile is one of my favourite things to come back to."><div class="placeholder">Add her photo<br>07 · jana-smile-07.jpg</div><div class="caption">One of my favourite views, always.</div></div>
+        <div class="polaroid" data-caption="There you go, making a simple picture feel like a memory I want to keep forever."><div class="placeholder">Add her photo<br>08 · jana-smile-08.jpg</div><div class="caption">A moment worth keeping.</div></div>
+        <div class="polaroid" data-caption="I could look at this smile on the busiest day and still find a reason to pause."><div class="placeholder">Add her photo<br>09 · jana-smile-09.jpg</div><div class="caption">The smile that makes me pause.</div></div>
+        <div class="polaroid" data-caption="No special occasion needed. You being you is already enough of a reason to save this."><div class="placeholder">Add her photo<br>10 · jana-smile-10.jpg</div><div class="caption">Just because it's you. ♡</div></div>
+      </div>
+      <div class="rope"></div>
+    </div>
+    <p class="small-note">Tap a photo to open it · tap again to close</p>
+    <button class="next" data-next>Keep going ♡</button>
+  </section>
+
+  <section class="slide" data-slide="3">
+    <div class="kicker">first, those eyes</div>
+    <h2>Your eyes</h2>
+    <p>I don't think you understand how easily my attention finds your eyes. There's something so lovely about them — like there's a whole little universe sitting there.</p>
+    <div class="quote">If I could keep one view of this world forever, I think I'd choose the one where I'm looking into your eyes.</div>
+    <p class="after">And no, I'm not exaggerating. Sometimes I look at your pictures and catch myself staring for far longer than I meant to. Your eyes have that effect on me, Jana.</p>
+    <button class="next" data-next>Next ♡</button>
+  </section>
+
+  <section class="slide" data-slide="4">
+    <div class="kicker">the face I never get tired of</div>
+    <h2>Your face</h2>
+    <p>There are a million little things I could compliment, but what I love most is that it's your face. The one I recognise instantly, the one that makes a normal day feel a little softer.</p>
+    <div class="quote">Beauty isn't always the thing that makes you stop and stare. Sometimes it's the person who makes you feel lucky just to know them.</div>
+    <p class="after">That's what you are to me. Not some impossible picture-perfect idea — just Jana, being Jana, and somehow being my favourite sight.</p>
+    <button class="next" data-next>Next ♡</button>
+  </section>
+
+  <section class="slide" data-slide="5">
+    <div class="kicker">your smile deserves its own page</div>
+    <h2>Your lips & your smile</h2>
+    <p>Your smile is genuinely one of my favourite things. Especially when you laugh properly and forget to hold it back. I wish you could see how happy that makes me.</p>
+    <div class="quote">If I could bottle one sound to replay on difficult days, it would be your laugh.</div>
+    <p class="after">And that little smile of yours? It has a ridiculous talent for making me forget what I was even worried about. Please never underestimate what it does to my day.</p>
+    <button class="next" data-next>Next ♡</button>
+  </section>
+
+  <section class="slide" data-slide="6">
+    <div class="kicker">yes, even the little details</div>
+    <h2>Your nose</h2>
+    <p>I know this might be the most random page in the entire website, but I couldn't leave it out. I love the little details that make your face yours — including the nose you probably never expected to get a whole paragraph.</p>
+    <div class="quote">The smallest details become the loveliest things when they're part of someone you adore.</div>
+    <p class="after">So there. Your nose has officially received its own appreciation page. I hope you're smiling at how unserious I am right now. 😭</p>
+    <button class="next" data-next>Next ♡</button>
+  </section>
+
+  <section class="slide" data-slide="7">
+    <div class="kicker">and that hair of yours</div>
+    <h2>Your hair</h2>
+    <p>I love how your hair frames your face and makes your pictures feel so unmistakably you. Whether it's perfectly in place or doing its own thing, it somehow belongs in every picture I want to save.</p>
+    <div class="quote">It's funny how a thousand little details can come together and make one person feel like home.</div>
+    <p class="after">I could keep finding new things to admire, but I think you get the point by now: I notice the little things, Jana. I really do.</p>
+    <button class="next" data-next>Next ♡</button>
+  </section>
+
+  <section class="slide" data-slide="8">
+    <div class="kicker">something you once asked me</div>
+    <h2>“What if you find someone better than me?”</h2>
+    <p>Jana, I want you to read this slowly. Love isn't me keeping a list of people and comparing you to them. You're not in a competition, and you never have to keep proving that you're worth choosing.</p>
+    <div class="quote">I'm not looking for someone better than you. I'm grateful that I found you, and I want to keep choosing you — through ordinary days, difficult days, and all the little moments in between.</div>
+    <p class="after">There will always be people in the world, but that doesn't make what we have replaceable. I don't want a different person. I want to keep learning you, understanding you, laughing with you, and growing alongside you. You don't have to be perfect to be loved. You just have to be you.</p>
+    <button class="next" data-next>One more thing… ♡</button>
+  </section>
+
+  <section class="slide" data-slide="9">
+    <div class="kicker">okay, deep breath</div>
+    <h2 class="proposal">Janaaa, one last question…</h2>
+    <p style="font-size:24px;color:#fff">Will you marry me? ♡</p>
+    <p>Choose carefully, madam. One of these buttons is feeling particularly dramatic today. 😭</p>
+    <div class="choice-area" id="choiceArea">
+      <button class="yes" id="yesButton">YES!! ♡</button>
+      <button class="no" id="noButton">NO 🙃</button>
+    </div>
+    <p class="small-note">P.S. I may or may not have trained the NO button to be a little mischievous.</p>
+  </section>
+
+  <section class="slide" data-slide="10" id="finalSlide">
+    <div class="kicker">SHE SAID YESSSS</div>
+    <h2 class="celebrate">YAAAAAYYYYY!!</h2>
+    <h2>YOU MY WIFEEEYYY NOWWWW 😭💗</h2>
+    <div class="cat">😽💋📱</div>
+    <p>Okay, okay, I'm being dramatic — but you have no idea how happy that made me. Here's to a thousand more laughs, silly moments, and memories together.</p>
+    <div class="quote">My favourite part of the future is imagining all the little moments we haven't lived yet.</div>
+    <p class="after">I adore you, Jana. Always keep that smile. ♡</p>
+    <div class="footer-hearts">♡ ♥ ♡ ♥ ♡</div>
+  </section>
+</div>
+
+<div id="lightbox" aria-modal="true" role="dialog">
+  <button id="closeLightbox" aria-label="Close">×</button>
+  <div id="lightboxCard"><img id="lightboxImg" alt="Jana"><div id="lightboxCaption"></div></div>
+</div>
+<div id="musicPlayer" aria-label="Olivia Dean music player"></div>
+
+<script>
+const intro=document.getElementById('intro'), app=document.getElementById('app');
+const colourButton=document.getElementById('colourButton'), introContinue=document.getElementById('introContinue');
+const progress=document.getElementById('progress'), musicPill=document.getElementById('musicPill');
+let current=1, player=null, musicStarted=false, noMoves=0;
+
+function makeHearts(container,count=26){
+  for(let i=0;i<count;i++){
+    const h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','❤','ღ'][i%4];
+    h.style.left=Math.random()*100+'%';h.style.fontSize=(12+Math.random()*22)+'px';
+    h.style.animationDuration=(7+Math.random()*10)+'s';h.style.animationDelay=(-Math.random()*14)+'s';
+    container.appendChild(h);
+  }
+}
+makeHearts(document.getElementById('introHearts'),32);
+
+function startMusic(){
+  if(musicStarted)return;musicStarted=true;
+  const holder=document.getElementById('musicPlayer');holder.style.display='block';
+  musicPill.style.display='inline-block';
+  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+  window.onYouTubeIframeAPIReady=()=>{
+    player=new YT.Player('musicPlayer',{width:'190',height:'107',videoId:'3sur4BmjQt8',
+      playerVars:{autoplay:1,controls:1,playsinline:1,rel:0},
+      events:{onReady:e=>{e.target.setVolume(80);e.target.playVideo();}}
+    });
+  };
+  // If the API was already present, create the player directly.
+  if(window.YT&&window.YT.Player)window.onYouTubeIframeAPIReady();
+}
+colourButton.addEventListener('click',()=>{
+  startMusic();
+  intro.classList.add('unlocked');
+  makeHearts(document.getElementById('introHearts'),24);
+  colourButton.style.display='none';
+  introContinue.style.display='inline-block';
+});
+introContinue.addEventListener('click',()=>{
+  intro.style.display='none';app.style.display='block';showSlide(1);
+  makeHearts(document.getElementById('introHearts'),0);
+});
+function showSlide(n){
+  current=n;
+  document.querySelectorAll('.slide').forEach(el=>el.classList.toggle('active',Number(el.dataset.slide)===n));
+  progress.textContent=(n===10?'♥':String(n).padStart(2,'0'))+' / 09';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>showSlide(Math.min(9,current+1))));
+musicPill.addEventListener('click',()=>{
+  if(!player)return;
+  if(player.getPlayerState()===1)player.pauseVideo();else player.playVideo();
+});
+const lightbox=document.getElementById('lightbox'), lightboxImg=document.getElementById('lightboxImg'), lightboxCaption=document.getElementById('lightboxCaption');
+document.querySelectorAll('.polaroid').forEach(card=>{
+  card.addEventListener('click',()=>{
+    const img=card.querySelector('img');
+    if(!img)return;
+    lightboxImg.src=img.src;lightboxCaption.textContent=card.dataset.caption||card.querySelector('.caption').textContent;
+    lightbox.classList.add('open');
+  });
+});
+function closeLightbox(){lightbox.classList.remove('open');lightboxImg.src='';}
+lightbox.addEventListener('click',e=>{if(e.target===lightbox||e.target.id==='closeLightbox'||e.target===lightboxImg)closeLightbox();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+
+const noButton=document.getElementById('noButton'), choiceArea=document.getElementById('choiceArea');
+function dodgeNo(){
+  const area=choiceArea.getBoundingClientRect(), btn=noButton.getBoundingClientRect();
+  const maxX=Math.max(0,area.width-btn.width), maxY=Math.max(0,area.height-btn.height);
+  let x=Math.random()*maxX, y=Math.random()*maxY;
+  noButton.style.left=x+'px';noButton.style.right='auto';noButton.style.top=y+'px';
+  noMoves++;
+  if(noMoves===5)noButton.textContent='STILL NO? 😭';
+  if(noMoves===9)noButton.textContent='YOU ARE DETERMINED 💀';
+}
+noButton.addEventListener('pointerenter',dodgeNo);
+noButton.addEventListener('touchstart',e=>{e.preventDefault();dodgeNo();},{passive:false});
+noButton.addEventListener('click',e=>{e.preventDefault();dodgeNo();});
+document.getElementById('yesButton').addEventListener('click',()=>showSlide(10));
+</script>
+</body>
+</html>
